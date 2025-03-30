@@ -16,6 +16,11 @@ tasks:
     cmds:
       - kubectl -n signer rollout restart deployment/frontend
       - kubectl -n signer rollout restart deployment/worker
+  turndown:
+    cmds:
+      - kubectl delete -f k8s/frontend.yml
+      - kubectl delete -f k8s/worker.yml
+
   frontend-container:
     deps: [frontend]
     cmds:
